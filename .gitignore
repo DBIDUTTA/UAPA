@@ -1,0 +1,42 @@
+# Virtual Environment
+venv/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Pytest
+.pytest_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# SQLite
+*.db
+
+# Environment files
+.env
+
+# Playwright
+playwright-report/
+test-results/
+
+# Node
+node_modules/
+
+# Build
+dist/
+build/
