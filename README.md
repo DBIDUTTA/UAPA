@@ -190,6 +190,18 @@ Swagger: `http://127.0.0.1:8000/docs`
 Open:
 
 `frontend/index.html`
+Open **another terminal** and run:
+
+```bash
+cd frontend
+python -m http.server 5500
+```
+
+Then open:
+
+```
+http://localhost:5500
+```
 
 > **Important:** The frontend communicates with the FastAPI backend.
 > Keep the backend running while testing the application.
