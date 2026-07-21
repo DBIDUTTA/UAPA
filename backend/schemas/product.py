@@ -1,24 +1,19 @@
-from datetime import datetime
-
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, Field
 
 
-class ProductResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: int
-    request_id: int
-
+class Product(BaseModel):
     name: str
+
     seller: str
 
     price: float
 
     availability: str
 
-    specifications: dict
+    specifications: dict = Field(default_factory=dict)
 
     product_url: str | None = None
+
     image_url: str | None = None
 
-    created_at: datetime
+    source: str

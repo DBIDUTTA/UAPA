@@ -1,19 +1,31 @@
-from datetime import datetime
+# from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict
+# from pydantic import BaseModel, ConfigDict
 
 
-class DecisionResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
+# class DecisionResponse(BaseModel):
+#     model_config = ConfigDict(from_attributes=True)
 
-    id: int
+#     id: int
 
-    request_id: int
+#     request_id: int
 
-    decision: str
+#     decision: str
 
-    confidence: float
+#     confidence: float
 
-    reasoning: dict
+#     reasoning: dict
 
-    created_at: datetime
+#     created_at: datetime
+from pydantic import BaseModel
+
+from backend.schemas.ranking import RankedProduct
+
+
+class ProcurementDecision(BaseModel):
+
+    recommended_product: RankedProduct
+
+    justification: str
+
+    alternatives: list[RankedProduct]

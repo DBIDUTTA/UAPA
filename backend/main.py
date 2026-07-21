@@ -1,9 +1,15 @@
 from contextlib import asynccontextmanager
 from time import perf_counter
 
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from loguru import logger
+
+# NEW IMPORTS
+from backend.graph.workflow import graph
+from backend.graph.state import GraphState
+from backend.schemas.request import ProcurementRequestCreate
 
 
 # -----------------------------
@@ -37,12 +43,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
 # -----------------------------
 # Request Logging Middleware
 # -----------------------------
 @app.middleware("http")
 async def log_requests(request: Request, call_next):
+
     start = perf_counter()
 
     response = await call_next(request)
@@ -78,3 +84,42 @@ async def health():
     return {
         "status": "healthy"
     }
+
+
+# ===========================================================
+# PROCUREMENT ENDPOINT
+# ===========================================================
+
+@app.post("/procure", tags=["Procurement"])
+async def procure(
+    request: ProcurementRequestCreate,
+    debug: bool = True,
+):
+
+    logger.info(
+        f"Received procurement request: {request.raw_query}"
+    )
+
+    state = GraphState(
+        user_query=request.raw_query
+    )
+
+    result = graph.invoke(state)
+
+    # Debug
+    print("=" * 80)
+    print("GRAPH RESULT TYPE:", type(result))
+    print("GRAPH RESULT:")
+    print(result)
+    print("=" * 80)
+
+    if result.get("error"):
+        return {
+            "success": False,
+            "error": result.get("error")
+        }
+
+    if debug:
+        return result
+
+    return result.get("final_recommendation")

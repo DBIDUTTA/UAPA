@@ -1,7 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -42,10 +42,24 @@ class Settings(BaseSettings):
     # --------------------------------------------------
     # LLM
     # --------------------------------------------------
-    OPENAI_API_KEY: str = Field(default="")
-    OPENAI_MODEL: str = "gpt-4.1-mini"
+
+    LLM_PROVIDER: str = "google"
+
+    LLM_MODEL: str = "gemini-2.5-flash"
 
     TEMPERATURE: float = 0.2
+
+    GOOGLE_API_KEY: SecretStr | None = None
+
+    GROQ_API_KEY: SecretStr | None = None
+
+    # --------------------------------------------------
+    # Search
+    # --------------------------------------------------
+
+    TAVILY_API_KEY: SecretStr = SecretStr("")
+
+    SEARCH_PROVIDER: str = "tavily"
 
     # --------------------------------------------------
     # Forecasting
